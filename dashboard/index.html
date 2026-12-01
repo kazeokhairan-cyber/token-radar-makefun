@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Launch Radar</h1>
+      <p class="tagline">Protocols that record no token yet, ranked by what their launch would be worth — and how to farm each one before it happens.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats" aria-label="Snapshot summary"></div>
+</header>
+
+<nav class="toolbar" aria-label="Board controls">
+  <div class="seg" role="group" aria-label="View">
+    <button id="view-board" class="seg-btn active" type="button">Pre-token board</button>
+    <button id="view-live" class="seg-btn" type="button">Already trading</button>
+  </div>
+  <input id="q" type="search" placeholder="Search protocol or slug…" aria-label="Search protocols">
+  <select id="f-tier" aria-label="Tier filter">
+    <option value="">All tiers</option>
+    <option value="watchlist">Watchlist (≥ $50M TVL)</option>
+    <option value="early">Early finds (below floor)</option>
+  </select>
+  <select id="f-cat" aria-label="Category filter"><option value="">All categories</option></select>
+  <select id="f-chain" aria-label="Chain filter"><option value="">All chains</option></select>
+  <select id="f-growth" aria-label="Growth filter">
+    <option value="">Any 7d growth</option>
+    <option value="hot">Hot: +10% or more</option>
+    <option value="up">Growing: above 0%</option>
+    <option value="down">Falling: below 0%</option>
+  </select>
+  <select id="f-sort" aria-label="Sort board">
+    <option value="implied">Sort: implied value</option>
+    <option value="score">Sort: radar score</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7d growth</option>
+    <option value="age">Sort: age (oldest)</option>
+    <option value="name">Sort: name A–Z</option>
+  </select>
+</nav>
+
+<main>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="table-wrap">
+    <table id="board">
+      <thead><tr>
+        <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+        <th class="num">TVL</th><th class="num">7d %</th><th class="num">Age</th>
+        <th class="num">Implied value</th><th class="num">Score</th><th></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <table id="live-table" hidden>
+      <thead><tr>
+        <th>Protocol</th><th>Symbol</th><th>Category</th>
+        <th class="num">Market cap</th><th class="num">TVL</th><th class="num">MCap / TVL</th><th class="num">7d %</th>
+      </tr></thead>
+      <tbody id="live-rows"></tbody>
+    </table>
+  </div>
+
+  <section class="model" id="model">
+    <h2>How the implied value is priced</h2>
+    <p>Every row is priced by one formula from the snapshot's own figures — no name is special-cased.
+    <strong>Implied value = TVL × peer multiple × growth multiplier × maturity multiplier.</strong>
+    The peer multiple is the median market-cap / TVL ratio of protocols in the same category whose token
+    already trades, so a lending market is priced like lending markets, not like a DEX. The growth
+    multiplier rewards seven-day TVL momentum (clamped between −50% and +100%, weight 0.55). The maturity
+    multiplier rewards protocols that have run for years with no token. Protocols whose token already
+    trades are never ranked: they sit in the <em>Already trading</em> view at the market's own values, and
+    they are the peer set this model is priced from. Wrapped, staked, bridged and exchange products of a
+    token that already trades are excluded from the board for the same reason. An implied value is this
+    board's own claim about what a launch would be worth if the protocol's record stayed as it is — it is
+    not a prediction that a token will be issued.</p>
+    <p class="fine" id="model-meta"></p>
+  </section>
+</main>
+
+<aside id="detail" class="drawer" hidden aria-label="Protocol detail">
+  <button id="detail-close" class="close" type="button" aria-label="Close detail">×</button>
+  <div id="detail-body"></div>
+</aside>
+<div id="scrim" class="scrim" hidden></div>
+
+<footer>
+  <p>Data: DefiLlama protocol snapshot, sealed for this bounty. “Records no token” is what the snapshot's
+  record shows — a protocol may still have a token its record does not carry. Farm plans are starting
+  points, not financial advice: check each protocol's own pages before committing funds.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
